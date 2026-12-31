@@ -28,8 +28,8 @@ const translations = {
         "portal_student_title": "Học viên",
         "portal_student_copy": "Xem tài liệu, luyện tập tự chọn và nhận phản hồi riêng.",
         "portal_student_login": "Đăng nhập học viên",
-        "page_title": "Nói Là Được – Talk English | Tiếng Anh Giao Tiếp Cho Người Lớn",
-        "page_description": "Nói Là Được – Talk English. Tiếng Anh giao tiếp thực tế cho người lớn Việt Nam, học trực tuyến cùng Teacher George qua Microsoft Teams.",
+        "page_title": "Nói Là Được – Học Tiếng Anh Giao Tiếp Cho Người Lớn Online",
+        "page_description": "Học tiếng Anh giao tiếp thực tế online qua Microsoft Teams cùng Teacher George. Lộ trình 16 buổi cho người lớn Việt Nam, hỗ trợ đăng ký bằng tiếng Việt. Đăng ký học thử miễn phí!",
         "menu_open": "Mở menu",
         "menu_close": "Đóng menu",
         "language_label": "Chọn ngôn ngữ",
@@ -458,8 +458,8 @@ const translations = {
         "portal_student_title": "Students",
         "portal_student_copy": "Access your materials, optional practice and private feedback.",
         "portal_student_login": "Students login",
-        "page_title": "Nói Là Được – Talk English | Practical English for Adults",
-        "page_description": "Practical online English communication lessons for Vietnamese adults with Teacher George through Microsoft Teams.",
+        "page_title": "Talk English (Nói Là Được) | Online English for Vietnamese Adults",
+        "page_description": "Practical online conversational English via Microsoft Teams with Teacher George. 16-session courses tailored for Vietnamese adults. Book a free trial lesson.",
         "menu_open": "Open menu",
         "menu_close": "Close menu",
         "language_label": "Choose language",
@@ -920,7 +920,11 @@ function closeMenu() {
 }
 
 languageButtons.forEach((button) => {
-    button.addEventListener('click', () => setLanguage(button.dataset.language));
+    button.addEventListener('click', () => {
+        const target = button.dataset.language;
+        const current = window.location.pathname.startsWith('/en/') ? 'en' : 'vi';
+        if (target !== current) window.location.assign(target === 'en' ? '/en/' : '/');
+    });
 });
 
 if (menuToggle && navigation) {
@@ -957,8 +961,8 @@ if (menuToggle && navigation) {
     });
 }
 
-const savedLanguage = localStorage.getItem('talkEnglishLanguage');
-setLanguage(savedLanguage === 'en' ? 'en' : 'vi');
+const isEnglishPath = window.location.pathname.startsWith('/en/');
+setLanguage(isEnglishPath ? 'en' : 'vi');
 
 
 // Show a clear filename message instead of a large broken-image box.
