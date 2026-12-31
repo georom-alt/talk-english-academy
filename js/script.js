@@ -903,7 +903,12 @@ function setLanguage(language) {
     languageButtons.forEach((button) => {
         const active = button.dataset.language === selected;
         button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
+        if (button.tagName === 'A') {
+            if (active) button.setAttribute('aria-current', 'page');
+            else button.removeAttribute('aria-current');
+        } else {
+            button.setAttribute('aria-pressed', String(active));
+        }
     });
 
     localStorage.setItem('talkEnglishLanguage', selected);
