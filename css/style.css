@@ -984,6 +984,8 @@ h3 {
 }
 
 .language-button {
+    display: inline-block;
+    text-decoration: none;
     min-width: 31px;
     padding: 4px 6px;
     border: 0;
