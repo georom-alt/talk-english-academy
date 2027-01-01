@@ -1076,6 +1076,11 @@ function refreshRegistrationPreview() {
 
 if (enquiryForm) {
     captureRegistrationSource();
+    enquiryForm.addEventListener('focusin', () => {
+        if (enquiryStarted) return;
+        enquiryStarted = true;
+        trackNldEvent('trial_form_start', { page_path: window.location.pathname });
+    });
     enquiryForm.addEventListener('formdata', event => {
         // Replace machine keys and raw JSON with selected labels and explained results.
         const data = event.formData;
@@ -1090,6 +1095,7 @@ if (enquiryForm) {
     });
     enquiryForm.addEventListener('submit', () => {
         prepareRegistrationControls();
+        trackNldEvent('trial_form_submit', { page_path: window.location.pathname, form_name: 'free_trial_registration' });
         showFormStatus('form_sending', 'sending');
     });
 
@@ -1128,6 +1134,10 @@ if (enquiryForm) {
 
 if (new URLSearchParams(window.location.search).get('registration') === 'success') {
     showFormStatus('form_success', 'success');
+    trackNldEvent('generate_lead', {
+        page_path: window.location.pathname,
+        form_name: 'free_trial_registration'
+    });
 }
 
 
