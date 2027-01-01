@@ -993,10 +993,36 @@ function showFormStatus(key, state = '') {
 }
 
 // Use the same readable fields for native FormSubmit and the email-app fallback.
+function captureRegistrationSource() {
+    if (!enquiryForm) return;
+    const source = enquiryForm.elements.namedItem('source_page');
+    const referrer = enquiryForm.elements.namedItem('referrer_page');
+    const allowed = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
+    const current = new URL(window.location.href);
+    const tracking = new URLSearchParams();
+    allowed.forEach(key => {
+        const value = current.searchParams.get(key);
+        if (value) tracking.set(key, value.slice(0, 200));
+    });
+    const landing = current.origin + current.pathname + (tracking.toString() ? '?' + tracking.toString() : '');
+    if (source) source.value = landing;
+    if (referrer) {
+        try {
+            const previous = new URL(document.referrer);
+            referrer.value = previous.origin === current.origin
+                ? previous.origin + previous.pathname
+                : previous.origin;
+        } catch {
+            referrer.value = '';
+        }
+    }
+}
 function registrationEntries() {
     const value = name => enquiryForm.elements.namedItem(name)?.value?.trim() || '';
     const selected = id => document.getElementById(id)?.selectedOptions[0]?.textContent.trim() || '';
     return [
+        ['Landing page · Trang đến', value('source_page')],
+        ['Referrer · Trang trước', value('referrer_page') || 'Direct / Không có trang giới thiệu'],
         ['name', value('name')],
         ['Phone / Zalo · Điện thoại', value('phone_zalo')],
         ['email', value('email')],
@@ -1036,6 +1062,7 @@ function refreshRegistrationPreview() {
 }
 
 if (enquiryForm) {
+    captureRegistrationSource();
     enquiryForm.addEventListener('formdata', event => {
         // Replace machine keys and raw JSON with selected labels and explained results.
         const data = event.formData;
