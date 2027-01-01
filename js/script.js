@@ -1072,7 +1072,7 @@ if (enquiryForm) {
         data.delete('_autoresponse');
         const receipt = document.getElementById('registration-autoresponse');
         if (!receipt.disabled) data.set('_autoresponse', receipt.value);
-        ['name','phone_zalo','email','referred_by','current_level','course_interest','interview_track_interest','learning_goal','preferred_time','message','consent','self_assessment'].forEach(key => data.delete(key));
+        ['name','phone_zalo','email','referred_by','current_level','course_interest','interview_track_interest','learning_goal','preferred_time','message','consent','self_assessment','source_page','referrer_page'].forEach(key => data.delete(key));
         registrationEntries().forEach(([key,value]) => data.set(key,value));
     });
     enquiryForm.addEventListener('submit', () => {
