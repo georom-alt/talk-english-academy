@@ -980,6 +980,19 @@ document.querySelectorAll('.zalo-qr').forEach((image) => {
 });
 
 
+// Privacy-conscious conversion events. No form fields or personal data are sent.
+window.dataLayer = window.dataLayer || [];
+function trackNldEvent(eventName, details = {}) {
+    window.dataLayer.push({ event: eventName, ...details });
+}
+let enquiryStarted = false;
+document.querySelectorAll('a[href="#trial-form"], a[href$="#trial-form"]').forEach(link => {
+    link.addEventListener('click', () => trackNldEvent('trial_cta_click', {
+        page_path: window.location.pathname,
+        cta_text: (link.textContent || '').trim().slice(0, 80)
+    }));
+});
+
 const enquiryForm = document.getElementById('enquiry-form');
 const formStatus = document.getElementById('form-status');
 const registrationSubmit = document.getElementById('registration-submit');
