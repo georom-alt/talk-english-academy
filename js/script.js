@@ -45,7 +45,7 @@ const translations = {
         "nav_contact": "Liên Hệ",
         "nav_trial": "Đăng Ký Học Thử",
         "hero_eyebrow": "Phương pháp giảng dạy Canada · Thiết kế cho người lớn Việt Nam",
-        "hero_title": "Xây Dựng Sự Tự Tin.<br><span>Mở Rộng Cơ Hội.</span>",
+        "hero_title": "Học Tiếng Anh Giao Tiếp Online<br><span>Tự Tin Trong Công Việc Và Cuộc Sống</span>",
         "hero_intro": "Tiếng Anh giao tiếp thực tế dành cho người lớn Việt Nam muốn tự tin hơn trong công việc và cuộc sống hằng ngày.",
         "trial_button": "Đăng Ký Buổi Học Thử Miễn Phí",
         "about_button": "Tìm Hiểu Về George",
